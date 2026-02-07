@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen, Mammi ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --romantic-red: #ff4d6d;
+            --soft-pink: #ffb3c1;
+        }
+        body {
+            background: linear-gradient(135deg, #1a0a0a 0%, #4a0e0e 100%);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            color: white;
+        }
+        .cursive { font-family: 'Great Vibes', cursive; }
+        
+        /* Floating Petals Animation */
+        .petal {
+            position: absolute;
+            background-color: var(--romantic-red);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.3;
+            animation: drift 10s infinite linear;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes drift {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 20px var(--romantic-red);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative">
+
+    <div id="petals-container"></div>
+
+    <div class="glass-card relative z-10 max-w-lg w-full m-4 p-8 md:p-12 rounded-[2rem] text-center border-t border-l border-white/30">
+        
+        <div class="mb-6">
+            <span class="text-6xl inline-block animate-bounce">🌹</span>
+        </div>
+
+        <h1 class="cursive text-6xl md:text-7xl text-pink-400 mb-6 drop-shadow-lg">
+            Dearest Mammi
+        </h1>
+        
+        <div class="space-y-6 mb-10">
+            <p class="text-xl md:text-2xl font-light tracking-wide leading-relaxed text-pink-100 italic">
+                "nakupenda sana Mammi na naeza taka ii day ikuwe one of our many beautiful memories"
+            </p>
+            <div class="h-px w-24 bg-pink-400 mx-auto opacity-50"></div>
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-semibold mb-8 tracking-tighter uppercase text-white">
+            Will you be my Valentine?
+        </h2>
+
+        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center relative" id="interaction-area">
+            <button onclick="accept()" 
+                    class="btn-glow bg-gradient-to-r from-pink-500 to-red-600 text-white px-12 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-110 active:scale-95 shadow-xl">
+                YES, I WILL! ❤️
+            </button>
+            
+            <button id="no-btn" onmouseover="dodge()" 
+                    class="bg-transparent border border-white/40 text-white/60 px-8 py-3 rounded-full font-medium transition-all text-sm">
+                No
+            </button>
+        </div>
+
+        <div id="final-message" class="hidden animate-fade-in">
+            <div class="py-10">
+                <h3 class="cursive text-5xl text-pink-300 mb-4">You've made me so happy!</h3>
+                <p class="text-lg text-white/80">I can't wait to make more memories with you, Mammi.</p>
+                <div class="mt-6 text-4xl">👩‍❤️‍👨✨</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create falling petals
+        const container = document.getElementById('petals-container');
+        for (let i = 0; i < 25; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = petal.style.height = (Math.random() * 15 + 10) + 'px';
+            petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(petal);
+        }
+
+        function dodge() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function accept() {
+            document.getElementById('interaction-area').classList.add('hidden');
+            document.getElementById('final-message').classList.remove('hidden');
+            
+            // Trigger extra heart confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(createHeart, i * 20);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'fixed text-2xl pointer-events-none z-50';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.transition = `all ${Math.random() * 2 + 2}s ease-out`;
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.top = '-10vh';
+                heart.style.left = (parseFloat(heart.style.left) + (Math.random() * 20 - 10)) + 'vw';
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
